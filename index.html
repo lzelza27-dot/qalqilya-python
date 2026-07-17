@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحديات متقدمة واسئلة لمتأهلين قلقيلية في مسابقة الطالب المبرمج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple-950:#2E1065;
+  --purple-800:#5B21B6;
+  --purple-600:#7C3AED;
+  --purple-400:#A78BFA;
+  --purple-200:#DDD6FE;
+  --purple-50:#F5F3FF;
+  --ink:#241A3E;
+  --white:#FFFFFF;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(91,33,182,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"IBM Plex Sans Arabic",sans-serif;
+  background:var(--purple-50);
+  color:var(--ink);
+  line-height:1.8;
+}
+
+/* ===== الترويسة ===== */
+header{
+  background:linear-gradient(140deg,var(--purple-950) 0%,var(--purple-800) 55%,var(--purple-600) 100%);
+  color:var(--white);
+  padding:56px 20px 90px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;inset:auto 0 -1px 0;height:46px;
+  background:var(--purple-50);
+  border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+.badge{
+  display:inline-block;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  padding:6px 18px;
+  font-size:.9rem;
+  margin-bottom:18px;
+}
+header h1{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:800;
+  font-size:clamp(1.5rem,4vw,2.6rem);
+  max-width:900px;
+  margin:0 auto 10px;
+  line-height:1.5;
+}
+header p.sub{
+  color:var(--purple-200);
+  font-size:1.05rem;
+  max-width:640px;
+  margin:0 auto 34px;
+}
+
+/* التوقيع البصري: نافذة تنزلق فوق مصفوفة */
+.window-demo{
+  direction:ltr;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  position:relative;
+  width:fit-content;
+  margin:0 auto 20px;
+}
+.cell{
+  width:46px;height:46px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-family:"IBM Plex Mono",monospace;
+  font-size:1.05rem;
+  color:var(--white);
+}
+.win-frame{
+  position:absolute;
+  top:-7px;bottom:-7px;left:-7px;
+  width:170px;
+  border:3px solid #C4B5FD;
+  background:rgba(196,181,253,.18);
+  border-radius:16px;
+  animation:slide 4s ease-in-out infinite;
+  box-shadow:0 0 22px rgba(196,181,253,.45);
+}
+@keyframes slide{
+  0%,12%{transform:translateX(0)}
+  30%,42%{transform:translateX(54px)}
+  60%,72%{transform:translateX(108px)}
+  90%,100%{transform:translateX(216px)}
+}
+.win-label{font-size:.85rem;color:var(--purple-200)}
+
+/* ===== الأفرع ===== */
+main{max-width:1200px;margin:0 auto;padding:10px 20px 70px}
+.branch{margin-top:34px}
+.branch-header{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.branch-header h2{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:800;
+  color:var(--purple-950);
+  font-size:1.7rem;
+}
+.branch-icon{
+  width:52px;height:52px;flex:none;
+  background:linear-gradient(140deg,var(--purple-800),var(--purple-600));
+  color:var(--white);
+  border-radius:16px;
+  display:grid;place-items:center;
+  font-size:1.5rem;
+  box-shadow:var(--shadow);
+}
+.count-chip{
+  background:var(--purple-200);
+  color:var(--purple-950);
+  border-radius:999px;
+  padding:3px 14px;
+  font-size:.85rem;
+  font-weight:700;
+}
+.branch > p.hint{color:#6b5f8a;margin-bottom:22px;max-width:760px}
+
+/* ===== شبكة البطاقات ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+  gap:22px;
+}
+.card{perspective:1400px;height:480px}
+.card-inner{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.4,.1,.2,1);
+}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:var(--radius);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+
+/* وجه السؤال */
+.front{
+  background:var(--white);
+  border:1px solid var(--purple-200);
+  box-shadow:var(--shadow);
+}
+.front-top{
+  background:linear-gradient(140deg,var(--purple-800),var(--purple-600));
+  color:var(--white);
+  padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.q-num{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:800;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.4);
+  width:38px;height:38px;flex:none;
+  border-radius:12px;
+  display:grid;place-items:center;
+  font-size:1.05rem;
+}
+.front-top h3{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:700;
+  font-size:1.1rem;
+  line-height:1.4;
+}
+.front-body{padding:16px 18px 8px;overflow-y:auto;flex:1}
+.tag{
+  display:inline-block;
+  background:var(--purple-50);
+  color:var(--purple-800);
+  border:1px dashed var(--purple-400);
+  border-radius:999px;
+  padding:2px 12px;
+  font-size:.78rem;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.front-body p{font-size:.95rem}
+.mini-data{
+  direction:ltr;text-align:left;
+  font-family:"IBM Plex Mono",monospace;
+  background:var(--purple-50);
+  border:1px solid var(--purple-200);
+  border-radius:10px;
+  padding:6px 12px;
+  margin:10px 0;
+  font-size:.85rem;
+  color:var(--purple-950);
+  overflow-x:auto;white-space:nowrap;
+}
+.face .btn{
+  margin:12px 18px 16px;
+  border:none;cursor:pointer;
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  padding:11px;
+  border-radius:14px;
+  transition:transform .15s, box-shadow .15s;
+}
+.btn:focus-visible{outline:3px solid var(--purple-400);outline-offset:2px}
+.btn-solve{
+  background:linear-gradient(140deg,var(--purple-800),var(--purple-600));
+  color:var(--white);
+  box-shadow:0 6px 16px rgba(124,58,237,.35);
+}
+.btn-solve:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(124,58,237,.45)}
+.btn-back{
+  background:var(--white);
+  color:var(--purple-800);
+}
+.btn-back:hover{transform:translateY(-2px)}
+
+/* وجه الحل */
+.back{
+  background:linear-gradient(160deg,var(--purple-950),var(--purple-800));
+  color:var(--white);
+  transform:rotateY(180deg);
+  border:1px solid var(--purple-600);
+  box-shadow:var(--shadow);
+}
+.back-top{
+  padding:12px 18px 6px;
+  display:flex;align-items:center;gap:10px;
+}
+.back-top h3{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-size:1.05rem;font-weight:700;
+}
+.back-body{padding:0 16px;overflow-y:auto;flex:1}
+.back-body::-webkit-scrollbar{width:8px}
+.back-body::-webkit-scrollbar-thumb{background:var(--purple-600);border-radius:8px}
+pre{
+  direction:ltr;text-align:left;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(167,139,250,.35);
+  border-radius:12px;
+  padding:12px 14px;
+  overflow-x:auto;
+  font-size:.78rem;
+  line-height:1.7;
+}
+code{font-family:"IBM Plex Mono",monospace;color:#EDE9FE}
+.idea{
+  background:rgba(167,139,250,.15);
+  border-right:4px solid var(--purple-400);
+  border-radius:10px;
+  padding:8px 12px;
+  margin:12px 0 4px;
+  font-size:.87rem;
+}
+.idea b{color:#DDD6FE}
+
+/* فرع قادم */
+.soon-box{
+  border:2px dashed var(--purple-400);
+  border-radius:var(--radius);
+  padding:34px 22px;
+  text-align:center;
+  color:var(--purple-800);
+  background:rgba(221,214,254,.35);
+}
+.soon-box h2{
+  font-family:"Baloo Bhaijaan 2",sans-serif;
+  font-size:1.35rem;margin-bottom:6px;
+}
+footer{
+  text-align:center;
+  padding:26px 16px;
+  background:var(--purple-950);
+  color:var(--purple-200);
+  font-size:.9rem;
+}
+@media (prefers-reduced-motion:reduce){
+  .win-frame{animation:none}
+  .card-inner{transition:none}
+  .btn:hover{transform:none}
+}
+@media (max-width:420px){
+  .card{height:500px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">🏆 مدارس قلقيلية · التميز البرمجي</span>
+  <h1>تحديات متقدمة واسئلة لمتأهلين قلقيلية في مسابقة الطالب المبرمج</h1>
+  <p class="sub">اقرأ السؤال، فكّر بالحل، ثم اضغط «الحل النموذجي» لتنقلب البطاقة وترى الجواب</p>
+  <div class="window-demo" aria-hidden="true">
+    <div class="win-frame"></div>
+    <div class="cell">7</div><div class="cell">2</div><div class="cell">3</div>
+    <div class="cell">6</div><div class="cell">1</div><div class="cell">4</div><div class="cell">8</div>
+  </div>
+  <div class="win-label">النافذة تنزلق... والمجموع يتحدّث ✨</div>
+</header>
+
+<main>
+
+<!-- ======================= فرع: النافذة المنزلقة ======================= -->
+<section class="branch" id="sliding-window">
+  <div class="branch-header">
+    <div class="branch-icon">🪟</div>
+    <h2>أسئلة على النافذة المنزلقة</h2>
+    <span class="count-chip">12 سؤالًا</span>
+  </div>
+  <p class="hint">القاعدة الذهبية: <b>أضف العنصر الجديد، احذف العنصر القديم، ولا تُعِد الحساب من البداية.</b></p>
+
+  <div class="grid">
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">١</span><h3>محل الحلويات — النافذة الثابتة</h3></div>
+        <div class="front-body">
+          <span class="tag">نافذة ثابتة k=3</span>
+          <p>محل حلويات في قلقيلية سجّل مبيعاته اليومية بالشيكل لمدة أسبوع:</p>
+          <div class="mini-data">[70, 20, 30, 60, 10, 40, 80]</div>
+          <p>صاحب المحل يسأل: ما <b>أكبر مجموع مبيعات في 3 أيام متتالية</b>؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>sales = [70, 20, 30, 60, 10, 40, 80]
+k = 3
+
+window_sum = sum(sales[:k])
+best = window_sum
+
+for i in range(k, len(sales)):
+    window_sum = window_sum + sales[i] - sales[i - k]
+    best = max(best, window_sum)
+
+print(best)   # 130</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> أضف اليوم الجديد واحذف اليوم القديم — بدون إعادة الجمع من الصفر.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٢</span><h3>مصروف الطالبة — أطول مقطع بشرط</h3></div>
+        <div class="front-body">
+          <span class="tag">أطول مقطع مجموعه ≤ X</span>
+          <p>طالبة معها <b>6 شواكل</b> فقط، وأمامها صف قطع حلوى بأسعار متتالية:</p>
+          <div class="mini-data">[2, 1, 3, 2, 1, 1, 4]</div>
+          <p>ما <b>أطول سلسلة قطع متجاورة</b> يمكن شراؤها دون تجاوز 6 شواكل؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>prices = [2, 1, 3, 2, 1, 1, 4]
+X = 6
+
+left = 0
+total = 0
+best = 0
+
+for right in range(len(prices)):
+    total += prices[right]
+    while total &gt; X:
+        total -= prices[left]
+        left += 1
+    best = max(best, right - left + 1)
+
+print(best)   # 4</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> النافذة تتمدد من اليمين، وتنكمش من اليسار فقط عندما يُكسر الشرط.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٣</span><h3>عدّاد الخطوات — عدّ جميع المقاطع</h3></div>
+        <div class="front-body">
+          <span class="tag">عدّ المقاطع التي مجموعها ≤ X</span>
+          <p>عدّاد خطوات سجّل عدد آلاف الخطوات يوميًا:</p>
+          <div class="mini-data">[1, 2, 3, 4]</div>
+          <p>كم <b>فترة أيام متتالية</b> كان مجموع خطواتها ≤ 5 آلاف خطوة؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>steps = [1, 2, 3, 4]
+X = 5
+
+left = 0
+total = 0
+count = 0
+
+for right in range(len(steps)):
+    total += steps[right]
+    while total &gt; X:
+        total -= steps[left]
+        left += 1
+    count += right - left + 1
+
+print(count)   # 7</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> إذا كانت النافذة صالحة، فكل مقطع ينتهي عند right ويبدأ بين left وright صالح — وعددها <span dir="ltr">right - left + 1</span>.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٤</span><h3>تدريب العدّاء — أصغر مقطع بشرط</h3></div>
+        <div class="front-body">
+          <span class="tag">أصغر مقطع مجموعه ≥ S</span>
+          <p>عدّاء يسجّل الكيلومترات التي يركضها يوميًا:</p>
+          <div class="mini-data">[2, 3, 1, 2, 4, 3]</div>
+          <p>المدرب يطلب جمع <b>7 كم على الأقل</b> في أيام متتالية. ما <b>أقل عدد أيام متتالية</b> يحقق ذلك؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>km = [2, 3, 1, 2, 4, 3]
+S = 7
+
+left = 0
+total = 0
+best = len(km) + 1
+
+for right in range(len(km)):
+    total += km[right]
+    while total &gt;= S:
+        best = min(best, right - left + 1)
+        total -= km[left]
+        left += 1
+
+print(best)   # 2</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> عكس نمط «الأطول» — ما دام الشرط محققًا، ضيّق النافذة لتجد الأصغر.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٥</span><h3>محل العصير — العناصر المختلفة</h3></div>
+        <div class="front-body">
+          <span class="tag">Dictionary + نافذة ثابتة</span>
+          <p>محل عصير سجّل طلبات آخر الزبائن:</p>
+          <div class="mini-data">["برتقال","ليمون","ليمون","فراولة","منجا"]</div>
+          <p>لكل نافذة من <b>3 زبائن متتاليين</b>: كم <b>نوع عصير مختلف</b> طلبوا؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>orders = ["برتقال", "ليمون", "ليمون",
+          "فراولة", "منجا"]
+k = 3
+
+count = {}
+for j in range(k):
+    count[orders[j]] = count.get(orders[j], 0) + 1
+print(len(count))
+
+for i in range(k, len(orders)):
+    new = orders[i]
+    count[new] = count.get(new, 0) + 1
+    old = orders[i - k]
+    count[old] -= 1
+    if count[old] == 0:
+        del count[old]
+    print(len(count))</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> القاموس يعدّ التكرارات و<span dir="ltr">len(count)</span> يعطي الأنواع المختلفة — ولا تنسَ حذف المفتاح عندما يصبح عدّه صفرًا!</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٦</span><h3>أنشطة الرياضة — بدون تكرار</h3></div>
+        <div class="front-body">
+          <span class="tag">أطول مقطع بدون تكرار (set)</span>
+          <p>معلمة رياضة تنظم نشاطًا كل يوم، ورمزنا لكل نشاط بحرف:</p>
+          <div class="mini-data">"ABCADE"</div>
+          <p>ما <b>أطول فترة أيام متتالية</b> لم يتكرر فيها أي نشاط؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>s = "ABCADE"
+
+left = 0
+seen = set()
+best = 0
+
+for right in range(len(s)):
+    while s[right] in seen:
+        seen.remove(s[left])
+        left += 1
+    seen.add(s[right])
+    best = max(best, right - left + 1)
+
+print(best)   # 5  (BCADE)</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> الـ set تتذكر ما بداخل النافذة، والتكرار يجبر اليسار على التحرك.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٧</span><h3>كراسي القاعة — استبدال عناصر</h3></div>
+        <div class="front-body">
+          <span class="tag">استبدال k عناصر فقط</span>
+          <p>صف كراسٍ ملوّنة في قاعة المدرسة:</p>
+          <div class="mini-data">"AAAAABBC"</div>
+          <p>المديرة تسمح بإعادة طلاء <b>كرسيين فقط</b>. ما <b>أطول مقطع كراسٍ متجاورة</b> يمكن جعله بلون واحد؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>chairs = "AAAAABBC"
+k = 2
+
+left = 0
+count = {}
+max_freq = 0
+best = 0
+
+for right in range(len(chairs)):
+    c = chairs[right]
+    count[c] = count.get(c, 0) + 1
+    max_freq = max(max_freq, count[c])
+
+    if (right - left + 1) - max_freq &gt; k:
+        count[chairs[left]] -= 1
+        left += 1
+
+    best = max(best, right - left + 1)
+
+print(best)   # 7</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> النافذة صالحة إذا كان (طولها − تكرار الحرف الأكثر شيوعًا) ≤ k.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٨</span><h3>مصابيح الزينة — قلب الأصفار</h3></div>
+        <div class="front-body">
+          <span class="tag">قلب k أصفار فقط</span>
+          <p>صف مصابيح زينة: 1 مضاء و 0 مطفأ:</p>
+          <div class="mini-data">[1, 1, 0, 1, 0, 1]</div>
+          <p>البطارية تكفي لإضاءة <b>مصباحين إضافيين فقط</b>. ما <b>أطول سلسلة مصابيح مضاءة</b> يمكن الحصول عليها؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>lights = [1, 1, 0, 1, 0, 1]
+k = 2
+
+left = 0
+zeros = 0
+best = 0
+
+for right in range(len(lights)):
+    if lights[right] == 0:
+        zeros += 1
+    while zeros &gt; k:
+        if lights[left] == 0:
+            zeros -= 1
+        left += 1
+    best = max(best, right - left + 1)
+
+print(best)   # 6</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> لا نقلب فعليًا — فقط نسمح بوجود k أصفار داخل النافذة كحد أقصى.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">٩</span><h3>المزارع الذكي — أول نافذة بشرط</h3></div>
+        <div class="front-body">
+          <span class="tag">مجموع النافذة الثابتة</span>
+          <p>درجات الحرارة خلال الأسبوع:</p>
+          <div class="mini-data">[7, 2, 3, 6, 1]</div>
+          <p>المزارع يزرع عندما يكون مجموع حرارة <b>3 أيام متتالية أكبر من 10</b>. ما <b>أول</b> نافذة تحقق ذلك؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>temps = [7, 2, 3, 6, 1]
+k = 3
+X = 10
+
+window_sum = sum(temps[:k])
+if window_sum &gt; X:
+    print("النافذة تبدأ من اليوم 0")
+else:
+    for i in range(k, len(temps)):
+        window_sum = window_sum + temps[i] - temps[i - k]
+        if window_sum &gt; X:
+            print("تبدأ من اليوم", i - k + 1)
+            break</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> نفس معادلة النافذة الثابتة، لكن نتوقف عند أول نافذة تحقق الشرط بـ break.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">١٠</span><h3>نقاط اللعبة — حاصل الضرب</h3></div>
+        <div class="front-body">
+          <span class="tag">عدد المقاطع بحاصل ضرب أقل من K</span>
+          <p>في لعبة، كل مرحلة تضاعف نقاطك بمعامل:</p>
+          <div class="mini-data">[2, 3, 4]</div>
+          <p>كم <b>سلسلة مراحل متتالية</b> يبقى حاصل ضرب معاملاتها <b>أقل من 10</b>؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>factors = [2, 3, 4]
+K = 10
+
+left = 0
+product = 1
+count = 0
+
+for right in range(len(factors)):
+    product *= factors[right]
+    while product &gt;= K and left &lt;= right:
+        product //= factors[left]
+        left += 1
+    count += right - left + 1
+
+print(count)   # 4</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> نفس نمط العدّ (سؤال 3) لكن الضرب بدل الجمع، والقسمة بدل الطرح.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">١١</span><h3>سلة الفواكه — حدّ التكرارات</h3></div>
+        <div class="front-body">
+          <span class="tag">كل عنصر مرتين فقط</span>
+          <p>سلة فواكه مصفوفة بالترتيب:</p>
+          <div class="mini-data">["تفاح","تفاح","موز","موز","موز","عنب"]</div>
+          <p>يُسمح بأخذ مقطع متجاور بشرط <b>ألا تأخذ من أي نوع أكثر من حبتين</b>. ما أطول مقطع يمكن أخذه؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>fruits = ["تفاح", "تفاح", "موز",
+          "موز", "موز", "عنب"]
+limit = 2
+
+left = 0
+count = {}
+best = 0
+
+for right in range(len(fruits)):
+    f = fruits[right]
+    count[f] = count.get(f, 0) + 1
+    while count[f] &gt; limit:
+        count[fruits[left]] -= 1
+        left += 1
+    best = max(best, right - left + 1)
+
+print(best)   # 4</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> القاموس يراقب تكرار كل نوع، والنافذة تنكمش فورًا عند تجاوز الحد.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card">
+    <div class="card-inner">
+      <div class="face front">
+        <div class="front-top"><span class="q-num">١٢</span><h3>طابور الصباح — وجود عنصر</h3></div>
+        <div class="front-body">
+          <span class="tag">كم نافذة تحتوي عنصرًا معينًا؟</span>
+          <p>أرقام الطلاب في طابور الصباح:</p>
+          <div class="mini-data">[3, 5, 1, 5, 2, 4]</div>
+          <p>الرقم <b>5</b> هو رقم الفائزة بجائزة الأسبوع. كم نافذة بحجم <b>3 طلاب متتاليين</b> تحتوي الفائزة؟</p>
+        </div>
+        <button class="btn btn-solve" onclick="flip(this)">🔄 الحل النموذجي</button>
+      </div>
+      <div class="face back">
+        <div class="back-top"><h3>✅ الحل النموذجي</h3></div>
+        <div class="back-body">
+<pre><code>queue = [3, 5, 1, 5, 2, 4]
+k = 3
+target = 5
+
+count_target = 0
+for j in range(k):
+    if queue[j] == target:
+        count_target += 1
+answer = 1 if count_target &gt; 0 else 0
+
+for i in range(k, len(queue)):
+    if queue[i] == target:
+        count_target += 1
+    if queue[i - k] == target:
+        count_target -= 1
+    if count_target &gt; 0:
+        answer += 1
+
+print(answer)   # 4</code></pre>
+          <div class="idea">💡 <b>الفكرة:</b> بدل البحث داخل كل نافذة، نحتفظ بعدّاد لظهور العنصر — نزيده عند الدخول وننقصه عند الخروج.</div>
+        </div>
+        <button class="btn btn-back" onclick="flip(this)">↩️ العودة للسؤال</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /grid -->
+</section>
+
+<!-- ======================= أفرع قادمة ======================= -->
+<section class="branch">
+  <div class="soon-box">
+    <h2>🚧 أفرع قادمة قريبًا</h2>
+    <p>القواميس المتقدمة · العودية (Recursion) · المصفوفات ثنائية الأبعاد · وأكثر...</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  صُنع بحب لمتأهلي قلقيلية 💜 مسابقة الطالب المبرمج
+</footer>
+
+<script>
+function flip(btn){
+  btn.closest('.card').classList.toggle('flipped');
+}
+</script>
+
+</body>
+</html>
